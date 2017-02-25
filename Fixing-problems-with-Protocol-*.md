@@ -10,7 +10,7 @@ as
 
 ```
 + (BOOL) conformsToProtocol:(PROTOCOL) protocol
-``
+```
 
 If you need to stay backwards compatible, consider
 
