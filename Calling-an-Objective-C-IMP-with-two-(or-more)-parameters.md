@@ -53,3 +53,5 @@ static void   perform_imp( NSArray *self, SEL sel, IMP method, id arg1, id arg2)
    }
 }
 ```
+
+This can be expanded to three or more parameters.
