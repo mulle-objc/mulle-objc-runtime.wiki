@@ -1,4 +1,4 @@
-Floating point parameters are always passed via the stack. Remember that `float` gets promoted to `double`.
+Floating point parameters are always passed via the metabi parameter block. 
 
 Convert:
 
@@ -10,9 +10,9 @@ to
 
 ```
 #ifdef __MULLE_OBJC__
-   mulle_objc_metaabi_param_block( double,   
+   mulle_objc_metaabi_param_block( struct { float  arg1; }   
                                    void *)  param;
-   param.p.arg = 0.0;
+   param.p.arg1 = 0.0;
    (*method)( *obj, sel, &param);
 #else
    (*method)( *obj, sel, (float) 0.0);
