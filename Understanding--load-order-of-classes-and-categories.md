@@ -27,6 +27,6 @@ The addition of a class or category is delayed until all requirements have been 
 
 1. It's class must be present
 2. The categories on this class enumerated by `+categoryDependencies` must be present
-3. The protocol classes of the category must be present
+3. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it.md) of the category must be present
 
 > `+categoryDependencies` is a new feature in *mulle-objc* 0.4.x
