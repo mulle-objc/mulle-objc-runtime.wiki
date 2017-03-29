@@ -41,8 +41,6 @@ And a category on **Foo** fixes the misspelling:
 
 But then we need another category to fix the missing linefeed. 
 
-> Read [Understanding load order of classes and categories](Understanding--load-order-of-classes-and-categories) to learn about `+categoryDependencies`.
-
 `Foo+LFFix.m`:
 
 ```
@@ -94,13 +92,18 @@ But then we need another category to fix the missing linefeed.
 @end
 ```
 
-> If you want to chain all previous calls together you could execute:
->
-> ```
->    while( previous_method = _mulle_objc_class_search_method( cls, 
->                                                               _cmd, 
->                                                               _mulle_objc_method_get_implementation( this_method), 
->                                                               MULLE_OBJC_ANY_OWNER,
->                                                             _mulle_objc_class_get_inheritance( cls));
->      (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
->```
+> Read [Understanding load order of classes and categories](Understanding--load-order-of-classes-and-categories) to learn about `+categoryDependencies`.
+
+## Call Chaining 
+
+If you want to chain all previous methods together you could execute:
+
+```
+    while( previous_method = _mulle_objc_class_search_method( cls, 
+                                                               _cmd, 
+                                                               _mulle_objc_method_get_implementation( this_method), 
+                                                               MULLE_OBJC_ANY_OWNER,
+                                                              _mulle_objc_class_get_inheritance( cls));
+      (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
+```
+
