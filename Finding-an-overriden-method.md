@@ -91,7 +91,7 @@ But then we need another category to fix the missing linefeed.
                                                   _mulle_objc_class_get_inheritance( cls));
    assert( this_method);  // how could it fail ? :)
    //
-   // Now that we have a method, we can ask for the overriden method for this 
+   // Now that we have this method, we can ask for the overriden method of this 
    // selector. Since we are base class to the caller (and due to the way the 
    // search goes down from subclass to superclass) we can start at 
    // category_cls again.
