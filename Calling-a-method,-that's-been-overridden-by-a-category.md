@@ -41,7 +41,8 @@ And a category on **Foo** fixes the misspelling:
 @end
 ```
 
-But then we need another category to fix the missing linefeed. 
+But then we need another category to add the missing linefeed. Let's do this
+by calling `+[Foo(TypoFix) hello]` first and then just printing the linefeed.
 
 `Foo+LFFix.m`:
 
