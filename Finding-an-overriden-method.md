@@ -119,10 +119,13 @@ If you want to chain all previous methods together you could execute:
 ```
 while( previous_method = _mulle_objc_class_search_method( cls, 
                                                           _cmd, 
-                                                          _mulle_objc_method_get_implementation( this_method), 
+                                                          this_method), 
                                                           MULLE_OBJC_ANY_OWNER,
-                                                          _mulle_objc_class_get_inheritance( cls));
-  (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
+                                                          _mulle_objc_class_get_inheritance( cls))
+{
+   (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
+   this_method = previous_method;
+}
 ```
 
 > This could be made faster. But it's probably never gonna be _really_ fast or competative with **super** calls.
