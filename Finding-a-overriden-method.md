@@ -1,3 +1,5 @@
+> This is a new feature in **mulle-objc** 0.4.x
+
 This is an example class:
 
 `Foo.h`:
