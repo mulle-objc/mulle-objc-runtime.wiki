@@ -61,6 +61,7 @@ But then we need another category to fix the missing linefeed.
 {
    struct _mulle_objc_class    *cls;
    struct _mulle_objc_class    *category_cls;
+   struct _mulle_objc_runtime  *runtime;
    struct _mulle_objc_method   *this_method;
    struct _mulle_objc_method   *previous_method;
 
@@ -90,19 +91,20 @@ But then we need another category to fix the missing linefeed.
                                                   (void *) @selector( TypoFix), 
                                                   _mulle_objc_class_get_inheritance( cls));
    assert( this_method);  // how could it fail ? :)
+
    //
-   // Now that we have this method, we can ask for the overriden method of this 
-   // selector. Since we are base class to the caller (and due to the way the 
-   // search goes down from subclass to superclass) we can start at 
+   // Now that we have this method `+[Foo( LFFix) hello]` we can ask for the 
+   // overriden method. Since we are base class to the caller (and due to the 
+   // way the search goes down from subclass to superclass) we can start at 
    // category_cls again.
-   // This does the whole search again now, but will skip over our method and 
-   // any other matching methods found beforehand.
+   // This does the whole search again, but will skip over our method.
    //
    previous_method = _mulle_objc_class_search_method( category_cls, 
                                                       _cmd, 
                                                       this_method, 
                                                       MULLE_OBJC_ANY_OWNER,
                                                      _mulle_objc_class_get_inheritance( cls));
+   // if found, call it
    if( previous_method)
       (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
    printf( "\n");
