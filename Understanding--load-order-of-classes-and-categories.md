@@ -40,7 +40,7 @@ Specify:
 ```
 @implementation Foo( b)
 
-+ (SEL **) categoryDependencies
++ (SEL *) categoryDependencies
 {
     static SEL   dependencies[] =   
     {
