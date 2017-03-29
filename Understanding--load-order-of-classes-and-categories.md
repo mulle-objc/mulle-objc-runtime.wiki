@@ -1,7 +1,7 @@
 The runtime loads classes, strings and categories. Strings are always added, so they are not considered here.
-The addition of a class or category is delayed until all requirements have been met:
+The addition of a class or category is delayed until all requirements have been met. A category or class may be delayed indefinetely.
 
-## Classes
+## Class requirements
 
 1. It's superclass must be present
 2. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it) of the class must be present (except if it IS the protocol class)
@@ -23,7 +23,7 @@ The addition of a class or category is delayed until all requirements have been 
 > @end
 > ```
 
-## Categories
+## Category requirements
 
 1. It's class must be present
 2. The categories on this class enumerated by `+categoryDependencies` must be present
