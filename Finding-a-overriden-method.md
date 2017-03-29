@@ -66,19 +66,23 @@ But then we need another category to fix the missing linefeed.
 
    //
    // first we look for the method, that represents the currently executing method
-   // ask the runtime to find @selector( hello) in the category TypoFix of class Foo
-   // self could be a subclass of Foo, so we need to find the actual Foo class first
-   // (and it's metaclass for +methods)
-   //
+   // ask the runtime to find @selector( hello) in the category TypoFix of class 
+   // Foo. self could be a subclass of Foo, so we need to find the actual Foo 
+   // class first (and it's metaclass for +methods)
+   // 
+
+   // this is what +[Foo class] does
    cls          = _mulle_objc_object_get_isa( self);    
    runtime      = _mulle_objc_class_get_runtime( cls);
    category_cls = mulle_objc_runtime_unfailing_lookup_class( runtime, @selector( Foo));
+
+   // get the meta class though
    category_cls = _mulle_objc_class_get_metaclass( category_cls);
 
    //
    // Now search through all the categories, of Foo, Since categories are unique
    // this guarantees that our category is found. Notice that we give the
-   // inheritance specified by the "user class". 
+   // inheritance specified by the "user class" as the original search would have. 
    //
    this_method = _mulle_objc_class_search_method( category_cls, 
                                                   _cmd, // this is @selector( hello)
@@ -113,10 +117,12 @@ If you want to chain all previous methods together you could execute:
 
 ```
     while( previous_method = _mulle_objc_class_search_method( cls, 
-                                                               _cmd, 
-                                                               _mulle_objc_method_get_implementation( this_method), 
-                                                               MULLE_OBJC_ANY_OWNER,
+                                                              _cmd, 
+                                                              _mulle_objc_method_get_implementation( this_method), 
+                                                              MULLE_OBJC_ANY_OWNER,
                                                               _mulle_objc_class_get_inheritance( cls));
       (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
 ```
 
+> If this gains some traction, this could be made faster. But it's probably never gonna be _really_ fast.
+> How would a language construct look like ? A new keyword like **super** ?
