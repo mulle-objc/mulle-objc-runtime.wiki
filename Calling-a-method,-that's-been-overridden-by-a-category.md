@@ -83,7 +83,7 @@ But then we need another category to fix the missing linefeed.
    //
    // Now search through all the categories, of Foo, Since categories are unique
    // this guarantees that our category is found. Notice that we give the
-   // inheritance specified by the "user class" as the original search would have. 
+   // inheritance specified by the "self" class as the original search would have. 
    //
    this_method = _mulle_objc_class_search_method( category_cls, 
                                                   _cmd, // this is @selector( hello)
