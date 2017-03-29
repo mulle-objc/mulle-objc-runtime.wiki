@@ -87,15 +87,16 @@ But then we need another category to fix the missing linefeed.
    this_method = _mulle_objc_class_search_method( category_cls, 
                                                   _cmd, // this is @selector( hello)
                                                   NULL, // no previous method to skip
-                                                  (void *) @selector( TypoFix), // our category as owner
+                                                  (void *) @selector( TypoFix), 
                                                   _mulle_objc_class_get_inheritance( cls));
    assert( this_method);  // how could it fail ? :)
    //
-   // Now that we have a method, we can ask for the overriden method for this selector. Since
-   // we are base class to the caller (due to the way the search goes down to the superclass) 
-   // we can start at category_cls again.
-   // This does the whole search again now, but will skip over our method and any other matching
-   // methods found beforehand. (This could be faster)
+   // Now that we have a method, we can ask for the overriden method for this 
+   // selector. Since we are base class to the caller (and due to the way the 
+   // search goes down from subclass to superclass) we can start at 
+   // category_cls again.
+   // This does the whole search again now, but will skip over our method and 
+   // any other matching methods found beforehand.
    //
    previous_method = _mulle_objc_class_search_method( category_cls, 
                                                       _cmd, 
@@ -116,13 +117,13 @@ But then we need another category to fix the missing linefeed.
 If you want to chain all previous methods together you could execute:
 
 ```
-    while( previous_method = _mulle_objc_class_search_method( cls, 
-                                                              _cmd, 
-                                                              _mulle_objc_method_get_implementation( this_method), 
-                                                              MULLE_OBJC_ANY_OWNER,
-                                                              _mulle_objc_class_get_inheritance( cls));
-      (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
+while( previous_method = _mulle_objc_class_search_method( cls, 
+                                                          _cmd, 
+                                                          _mulle_objc_method_get_implementation( this_method), 
+                                                          MULLE_OBJC_ANY_OWNER,
+                                                          _mulle_objc_class_get_inheritance( cls));
+  (*_mulle_objc_method_get_implementation( previous_method))( cls, _cmd, NULL);
 ```
 
-> If this gains some traction, this could be made faster. But it's probably never gonna be _really_ fast.
-> How would a language construct look like ? A new keyword like **super** ?
+> This could be made faster. But it's probably never gonna be _really_ fast or competative with **super** calls.
+> How could a language construct look like ? A new keyword like **super** ?
