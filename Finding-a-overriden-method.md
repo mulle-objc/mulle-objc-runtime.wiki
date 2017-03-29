@@ -60,31 +60,42 @@ But then we need another category to fix the missing linefeed.
 + (void) hello
 {
    struct _mulle_objc_class    *cls;
+   struct _mulle_objc_class    *category_cls;
    struct _mulle_objc_method   *this_method;
    struct _mulle_objc_method   *previous_method;
 
-   cls = _mulle_objc_object_get_isa( self);    // isa not +class
    //
    // first we look for the method, that represents the currently executing method
-   // ask the runtime to find @selector( Hello) in the category TypoFix
+   // ask the runtime to find @selector( hello) in the category TypoFix of class Foo
+   // self could be a subclass of Foo, so we need to find the actual Foo class first
+   // (and it's metaclass for +methods)
    //
-   // It will first search through all the categories, then the class, then the
-   // protocol classes and finally the superclass. Since categories are unique
-   // this guarantees that our category is found.
+   cls          = _mulle_objc_object_get_isa( self);    
+   runtime      = _mulle_objc_class_get_runtime( cls);
+   category_cls = mulle_objc_runtime_unfailing_lookup_class( runtime, @selector( Foo));
+   category_cls = _mulle_objc_class_get_metaclass( category_cls);
+
    //
-   this_method = _mulle_objc_class_search_method( cls, 
+   // Now search through all the categories, of Foo, Since categories are unique
+   // this guarantees that our category is found. Notice that we give the
+   // inheritance specified by the "user class". 
+   //
+   this_method = _mulle_objc_class_search_method( category_cls, 
                                                   _cmd, // this is @selector( hello)
-                                                  NULL, 
-                                                  (void *) @selector( TypoFix),
+                                                  NULL, // no previous method to skip
+                                                  (void *) @selector( TypoFix), // our category as owner
                                                   _mulle_objc_class_get_inheritance( cls));
-   assert( method);
+   assert( this_method);  // how could it fail ? :)
    //
-   // now that we have a method, we can ask for the previous method for this selector
-   // this does the whole search again, but skips our method (yes this could be faster) 
-   // 
-   previous_method = _mulle_objc_class_search_method( cls, 
+   // Now that we have a method, we can ask for the overriden method for this selector. Since
+   // we are base class to the caller (due to the way the search goes down to the superclass) 
+   // we can start at category_cls again.
+   // This does the whole search again now, but will skip over our method and any other matching
+   // methods found beforehand. (This could be faster)
+   //
+   previous_method = _mulle_objc_class_search_method( category_cls, 
                                                       _cmd, 
-                                                      _mulle_objc_method_get_implementation( this_method), 
+                                                      this_method, 
                                                       MULLE_OBJC_ANY_OWNER,
                                                      _mulle_objc_class_get_inheritance( cls));
    if( previous_method)
