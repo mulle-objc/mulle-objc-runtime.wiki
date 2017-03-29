@@ -39,7 +39,7 @@ You read [mulle_objc: inheriting methods from protocols](https://www.mulle-kyber
 
 int   main( int argc, char *argv[])
 {
-   [MyClass hello];  // inherited -hello implementation from protocol
+   [MyClass hello];  // inherited +hello implementation from protocol
    return( 0);
 }
 ```
