@@ -73,10 +73,16 @@ by calling `+[Foo(TypoFix) hello]` first and then just printing the linefeed.
    // class first (and it's metaclass for +methods)
    // 
 
-   // this is what +[Foo class] does
+   // Do what +[Foo class] does.
+   // Since the names of methods, categories, protocols and classes are
+   // all hashed the same wa, we can use @selector to create a  
+   // classid
+
    cls          = _mulle_objc_object_get_isa( self);    
    runtime      = _mulle_objc_class_get_runtime( cls);
-   category_cls = mulle_objc_runtime_unfailing_lookup_class( runtime, @selector( Foo));
+
+   category_cls = mulle_objc_runtime_unfailing_lookup_class( runtime,
+                                                             @selector( Foo));
 
    // get the meta class though
    category_cls = _mulle_objc_class_get_metaclass( category_cls);
