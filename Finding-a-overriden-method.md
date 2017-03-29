@@ -4,7 +4,7 @@ This is an example class:
 
 ```
 @interface Foo
-- (void) hello;
++ (void) hello;
 @end
 ```
 
