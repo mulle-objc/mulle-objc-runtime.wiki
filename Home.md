@@ -10,7 +10,6 @@
 * [Dealing with isa](Dealing-with-isa)
 * [Dealing with va_list arguments](Dealing-with-va_list-arguments)
 * [Fixing problems with Protocol *](Fixing-problems-with-Protocol-*)
-* [Home](Home)
 * [NSDebugEnabled is missing](NSDebugEnabled-is-missing)
 * [Understanding +load order of classes and categories](Understanding--load-order-of-classes-and-categories)
 * [Warnings about -copyWithZone: missing](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Warnings-about--copyWithZone:-missing)
