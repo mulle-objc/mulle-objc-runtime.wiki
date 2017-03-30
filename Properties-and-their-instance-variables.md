@@ -1,4 +1,4 @@
-This is what happens, when you declare a '@property' in **mulle-objc**.
+This is what happens, when you declare a **@property** in **mulle-objc**.
 
 ## @property declaration in a class
 
