@@ -14,4 +14,4 @@
 * [Understanding +load order of classes and categories](Understanding--load-order-of-classes-and-categories)
 * [Warnings about -copyWithZone: missing](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Warnings-about--copyWithZone:-missing)
 * [Warnings about missing functions in your root class](Warnings-about-missing-functions-in-your-root-class)
-* [mulle objc runtime functions and their Apple runtime counterparts](mulle-objc-runtime-functions-and-their-Apple-runtime-counterparts)
+* [mulle-objc-runtime functions and their Apple runtime counterparts](mulle-objc-runtime-functions-and-their-Apple-runtime-counterparts)
