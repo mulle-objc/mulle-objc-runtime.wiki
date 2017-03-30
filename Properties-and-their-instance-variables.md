@@ -33,8 +33,9 @@ This will not work, as the instance variable is "hidden" to the category:
    printf( "%d\n", _x);
 }
 @end
+```
 
-This can be fixed thusly:
+It can be fixed thusly:
 
 ```
 @interface Foo
