@@ -4,7 +4,7 @@
 * [Calling an Objective C IMP with floating point return value](Calling-an-Objective-C-IMP-with-floating-point-return-value)
 * [Calling an Objective C IMP with no parameters](Calling-an-Objective-C-IMP-with-no-parameters)
 * [Calling an Objective C IMP with two (or more) parameters](Calling-an-Objective-C-IMP-with-two-(or-more)-parameters)
-* [Checking for mulle-objc at runtime](Checking-for-mulle-objc-at-runtime)
+* [Checking for mulle-objc at compile time](Checking-for-mulle-objc-at-compile-time)
 * [Creating a protocol class and inheriting methods from it](Creating-a-protocol-class-and-inheriting-methods-from-it)
 * [Dealing with ... (variable arguments)](Dealing-with-...-(variable-arguments))
 * [Dealing with isa](Dealing-with-isa)
