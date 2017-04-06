@@ -1,10 +1,14 @@
+> partly 0.4.0 content
+
 The runtime loads classes, strings and categories. Strings are always added, so they are not considered here.
 The addition of a class or category is delayed until all requirements have been met. A category or class may be delayed indefinetely.
 
 ## Class requirements
 
 1. It's superclass must be present
-2. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it) of the class must be present (except if it IS the protocol class)
+2. The classes enumerated by `+categoryDependencies` must be present
+3. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it) of the class must be present (except if it IS the protocol class)
+
 
 > Avoid circular dependencies: 
 >
@@ -55,3 +59,33 @@ Specify:
 ```
 
 > **Foo** and **Foo( a)** are sequenced properly already by the requirements. You just want to make sure that **Foo( b)** appears after **Foo( a)**.
+
+
+## Managing +load order
+
+If you can stick a Foundation library and the application in separate shared libraries, any `+load` method in the application will find the full set of Foundation functionality available. Problems arise, when you can't or don't want to layer your code with shared libraries. 
+
+Then a `+load` in the application may encounter the Foundation in a partially initialized state. Possibly `NSAutoreleasePool` for example, may not be present yet!
+
+## What to expect, when you are inside `+load` of a class
+
+1. Your class exists and can be messaged
+2. All super classes exist and can be messaged (but they may not have their categories yet!)
+3. All protocol classes exist and can be messaged (they should not have categories anyway)
+4. All classes with classids listed in `+classDependencies` exist and can be messaged (but they may not have their categories yet!)
+
+Everything else may not be there or may not be initialized. For example a constant NSString like @"VfL Bochum 1848" may not be usable yet, unless you put `@selector( NSConstantString)` into the list of classids returned by `+classDependencies`.
+
+## What to expect, when you are inside `+load` of a category
+
+1. Your class exists and can be messaged
+2. All super classes exist and can be messaged (but they may not have their categories yet!)
+3. All protocol classes exist and can be messaged (they should not have categories anyway)
+4. All categories of the same class with categories listed in `+categoryDependencies` exist and can be messaged.
+
+It is a bad idea to speculate on any other class existing besides your own class. If you category depends on another class, the **class** must specify this dependency in `+classDependencies`. A `+classDependencies` in the category is ignored. 
+
+# Tips
+
+If you code a +load function and you stick with C, you should have no problems.
+If you need to use Objective-C, declare the classes you want to use in +classDependencies. Do not declare abstract classes like `NSString` use concrete classes like 'NSConstantString". Be sure that the functionality you are expecting is not part of a category!
