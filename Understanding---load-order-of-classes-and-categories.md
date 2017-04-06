@@ -1,5 +1,3 @@
-> partly 0.4.0 content
-
 The runtime loads classes, strings and categories. 
 The addition of a class or category is delayed until all requirements have been met. A category or class may be delayed indefinetely. Strings are added immediately, but they remain unusable until the static string classes (usually `NSConstantString` and tagged pointer string classes) get loaded.
 
@@ -9,6 +7,7 @@ The addition of a class or category is delayed until all requirements have been 
 2. The classes enumerated by `+classDependencies` must be present
 3. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it) of the class must be present (except if it IS the protocol class)
 
+> `+classDependencies` is a new feature in **mulle-objc** 0.4.x
 
 > Avoid circular dependencies: 
 >
