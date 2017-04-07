@@ -86,5 +86,11 @@ It is a bad idea to speculate on any other class existing besides your own class
 
 # Tips
 
-If you code a +load function and you stick with C, you should have no problems.
-If you need to use Objective-C, declare the classes you want to use in +classDependencies. Do not declare abstract classes like `NSString` use concrete classes like 'NSConstantString". Be sure that the functionality you are expecting is not part of a category!
+1. If you code a `+load` function and you stick with C, you should have no problems.
+2. If you need to use Objective-C, declare the classes you want to use in `+classDependencies`. Do not declare abstract classes like `NSString` use concrete classes like 'NSConstantString". Be sure that the functionality you are expecting is not part of a category!
+3. It's a good idea to check for stuck classes and categories at the start of `main()`:  
+    ```
+    #if defined( __MULLE_OBJC__) && defined( DEBUG)
+    mulle_objc_check_runtimewaitqueues();
+    #endif
+    ```
