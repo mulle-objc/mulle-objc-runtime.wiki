@@ -1,5 +1,7 @@
 >  For more high-level topics, check [MulleObjC WIKI](/mulle-objc/MulleObjC/wiki/Home)
 
+* [Common problems and their solutions](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Common-Problems-and-their-Solutions)
+
 * [Allocating and initializing objects manually](Allocating-and-initializing-objects-manually)
 * [Calling a method, that's been overridden by a category](Calling-a-method,-that's-been-overridden-by-a-category)
 * [Calling an Objective C IMP with floating point parameters](Calling-an-Objective-C-IMP-with-floating-point-parameters)
@@ -14,4 +16,3 @@
 * [mulle objc runtime functions and their Apple runtime counterparts](mulle-objc-runtime-functions-and-their-Apple-runtime-counterparts)
 * [Properties and their instance variables](Properties-and-their-instance-variables)
 * [Understanding +load order of classes and categories](Understanding--load-order-of-classes-and-categories)
-* [Warnings about missing functions in your root class](Warnings-about-missing-functions-in-your-root-class)
