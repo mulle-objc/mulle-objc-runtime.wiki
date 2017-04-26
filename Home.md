@@ -1,6 +1,6 @@
 >  For more high-level topics, check [MulleObjC WIKI](/mulle-objc/MulleObjC/wiki/Home)
 
-* [Common problems and their solutions](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Common-Problems-and-their-Solutions)
+* [Common warnings and errors and their solutions](//github.com/mulle-objc/mulle-objc-runtime/wiki/Common-warnings-and-errors--and-their-solutions)
 
 ---
 
