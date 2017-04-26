@@ -2,6 +2,8 @@
 
 * [Common problems and their solutions](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Common-Problems-and-their-Solutions)
 
+---
+
 * [Allocating and initializing objects manually](Allocating-and-initializing-objects-manually)
 * [Calling a method, that's been overridden by a category](Calling-a-method,-that's-been-overridden-by-a-category)
 * [Calling an Objective C IMP with floating point parameters](Calling-an-Objective-C-IMP-with-floating-point-parameters)
