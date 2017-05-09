@@ -17,4 +17,4 @@
 * [Fixing problems with Protocol *](Fixing-problems-with-Protocol-*)
 * [mulle objc runtime functions and their Apple runtime counterparts](mulle-objc-runtime-functions-and-their-Apple-runtime-counterparts)
 * [Properties and their instance variables](Properties-and-their-instance-variables)
-* [Understanding +load order of classes and categories](Understanding--load-order-of-classes-and-categories)
+* [Understanding +load order of classes and categories](Understanding---load-order-of-classes-and-categories)
