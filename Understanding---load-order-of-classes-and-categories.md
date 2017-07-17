@@ -55,7 +55,7 @@ Specify:
 @end
 ```
 
-> **Foo** and **Foo( a)** are sequenced properly already by the requirements. You just want to make sure that **Foo( b)** appears after **Foo( a)**.
+> **Foo** and **Foo( a)** are sequenced properly already by the requirement, that a class is loaded before its categories are loaded. You want to make sure that **Foo( b)** appears after **Foo( a)** though.
 
 
 ## Managing +load order
