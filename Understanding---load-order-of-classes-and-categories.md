@@ -3,7 +3,7 @@ The addition of a class or category is delayed until all requirements have been 
 
 ## Class requirements
 
-1. It's superclass must be present
+1. Its superclass must be present
 2. The classes and categories enumerated by `+dependencies` must be present
 3. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it) of the class must be present (except if it IS the protocol class)
 
@@ -28,7 +28,7 @@ The addition of a class or category is delayed until all requirements have been 
 
 ## Category requirements
 
-1. It's class must be present
+1. Its class must be present
 2. The classes and categories enumerated by `+dependencies` must be present
 3. The [protocol classes](Creating-a-protocol-class-and-inheriting-methods-from-it) of the category must be present
 
