@@ -17,7 +17,7 @@
 * [Coverage Support](//github.com/mulle-objc/mulle-objc-list/blob/release/dox/COVERAGE.md)
 * [Debugging Support](//github.com/mulle-objc/mulle-objc-runtime/blob/release/dox/DEBUGGING.md)
 * [Fixing problems with Protocol *](Fixing-problems-with-Protocol-*)
-* [JIT with mulle-clang](JIT-with-mulle-clang]
+* [JIT with mulle-clang](JIT-with-mulle-clang)
 * [mulle objc runtime functions and their Apple runtime counterparts](mulle-objc-runtime-functions-and-their-Apple-runtime-counterparts)
 * [How to make an optimizable static library](//github.com/mulle-objc/mulle-objc-list/blob/release/dox/OPTIMIZABLE.md)
 * [How the optimizer works](//github.com/mulle-objc/mulle-objc-list/blob/release/dox/OPTIMIZER_HOW.md)
