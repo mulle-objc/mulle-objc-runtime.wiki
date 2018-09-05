@@ -14,8 +14,11 @@ struct mulle_clang_objccompilerinfo
   unsigned int   runtime_version;
 } __mulle_objc_objccompilerinfo =
 {
-  12, // load version must match, check with: mulle-clang --version
-  0   // 0 to not emit __load_mulle_objc (otherwise provide the current runtime version: like ((0 << 20) | (13 << 8) | 1) for 0.13.1
+  12, // load version must match!
+      // check with: mulle-clang --version
+  0   // 0 to not emit __load_mulle_objc 
+      // otherwise provide the current runtime version
+      // as: ((0 << 20) | (13 << 8) | 1) for 0.13.1
 };
 ```
  
