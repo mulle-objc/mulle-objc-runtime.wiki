@@ -1,4 +1,4 @@
-JIT compilation should be easy, if you have the proper `mulle-objc-runtime.h` header accessible. Your JIT code should import it, which it usually does by virtue of including `Foundation.h`, `MulleObjC.j` or some such header.
+JIT compilation should be easy, if you have the proper `mulle-objc-runtime.h` header accessible. Your JIT code should import it, which it usually does by virtue of including `Foundation.h`, `MulleObjC.h` or some such header.
 
 The resulting compiled object will contain a function `__load_mulle_objc` that is an `__attribute__(( constructor))` function, meaning that it should execute as soon as loaded. Depending on the JIT setup you may have to call this yourself, to get classes, categories, strings, selectors etc. added to the runtime.
 
