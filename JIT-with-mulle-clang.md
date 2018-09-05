@@ -4,7 +4,7 @@ The resulting compiled object will contain a function `__load_mulle_objc` that i
 
 #### Compiling without `mulle-objc-runtime.h`
 
-The **lldb** debugger does some funky JIT stuff, where the `mulle-objc-runtime.h` is not available. To support such scenarios, your code must define a top level variable `__mulle_objc_objccompilerinfo` like so:
+The **lldb** debugger does some funky JIT stuff, as the `mulle-objc-runtime.h` header is not readily available. To support such scenarios, your code must define a top level variable `__mulle_objc_objccompilerinfo` like so:
 
 ```
 static const 
