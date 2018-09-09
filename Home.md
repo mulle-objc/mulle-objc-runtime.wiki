@@ -5,6 +5,7 @@
 ---
 
 * [Allocating and initializing objects manually](Allocating-and-initializing-objects-manually)
+* [Allocators used by the runtime](Allocators-used-by-the-runtime)
 * [Calling a method, that's been overridden by a category](Calling-a-method,-that's-been-overridden-by-a-category)
 * [Calling an Objective C IMP with floating point parameters](Calling-an-Objective-C-IMP-with-floating-point-parameters)
 * [Calling an Objective C IMP with floating point return value](Calling-an-Objective-C-IMP-with-floating-point-return-value)
