@@ -5,7 +5,7 @@ CC=tcc mulle-sde -v craft -- -DCFLAGS="`gcc -E -Wp,-v - 2>&1 < /dev/null | sed -
 ```
 > -DCMAKE_INCLUDE_PATH is kinda pointless, as we have no `find_file` statements
 
-But mulle-thread already fails at the first simple file:
+But crafting **mulle-thread** already fails at the first simple file:
 
 ```
 Let cmake do a Release build of mulle-thread for SDK Default in "build/.buildorder/Release/mulle-thread" ...
