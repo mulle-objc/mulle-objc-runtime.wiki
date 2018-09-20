@@ -51,3 +51,8 @@ mulle-make fatal error: make failed
 
 There is a bug in MULLE_MAKE as the user supplied -DCMAKE_LIBRARY_PATH does not suppress the generated one (although it kinda does, through positioning)
  
+
+## Thoughts
+
+The `CMAKE_LIBRARY_PATH` is only needed for cmake to compile find_library stuff.
+`tcc -print-search-dirs` is he better choice instead of gcc. 
