@@ -49,5 +49,5 @@ ninja: build stopped: subcommand failed.
 mulle-make fatal error: make failed
 ```
 
-There is an but in MULLE_MAKE as the user supplied -DCMAKE_LIBRARY_PATH does not suppress the generated one (although it kinda does, through positioning)
+There is a bug in MULLE_MAKE as the user supplied -DCMAKE_LIBRARY_PATH does not suppress the generated one (although it kinda does, through positioning)
  
