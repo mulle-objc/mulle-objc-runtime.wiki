@@ -1,3 +1,5 @@
+> JIT with mulle-clang is possible with mulle-clang-7 and up
+
 JIT compilation should be easy, if you have the proper `mulle-objc-runtime.h` header accessible. Your JIT code should import it, which it usually does by virtue of including `Foundation.h`, `MulleObjC.h` or some such header.
 
 The resulting compiled object will contain a function `__load_mulle_objc` that is an `__attribute__(( constructor))` function, meaning that it should execute as soon as loaded. 
@@ -60,4 +62,10 @@ struct mulle_clang_objccompilerinfo
       // as: ((0 << 20) | (13 << 8) | 1) for 0.13.1
 };
 ```
+
+This will not work with a regular JIT though, since the required `__load_mulle_objc` function is not emitted.
+To emit this function you **must** specify the current runtime version, you will be linkining against.
+
+
+
  
