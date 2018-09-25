@@ -2,7 +2,44 @@ JIT compilation should be easy, if you have the proper `mulle-objc-runtime.h` he
 
 The resulting compiled object will contain a function `__load_mulle_objc` that is an `__attribute__(( constructor))` function, meaning that it should execute as soon as loaded. 
 
-Depending on the JIT setup you may have to call `__load_mulle_objc` yourself, to get classes, categories, strings, selectors etc. added to the runtime.
+Depending on the JIT setup you may have to call `__load_mulle_objc` yourself, to get classes, categories, strings, selectors etc. added to the runtime, if you can get at the static function symbol somehow.
+
+### Configure llvm for mulle-objc
+
+There are multiple JIT options available in llvm. Make sure the JIT is able to execute static constructor functions.
+This is how to do it fairly lowlevel:
+
+```
+static int Execute(std::unique_ptr<llvm::Module> Mod, char *const *envp) 
+{
+  llvm::Module &M = *Mod;
+  std::string Error;
+
+  llvm::InitializeNativeTarget();
+  llvm::InitializeNativeTargetAsmPrinter();
+
+  std::unique_ptr<llvm::ExecutionEngine> EE(
+      createExecutionEngine(std::move(Mod), &Error));
+  if (!EE) {
+    llvm::errs() << "unable to make execution engine: " << Error << "\n";
+    return 255;
+  }
+
+  EE->finalizeObject();
+  EE->runStaticConstructorsDestructors( false); # the IMPORTANT part
+
+  llvm::Function *EntryFn = M.getFunction("main");
+  if( EntryFn) 
+  {
+    // pass in something to main
+    std::vector<std::string> Args;
+    Args.push_back(M.getModuleIdentifier());    
+    return EE->runFunctionAsMain(EntryFn, Args, envp);
+  }
+  return( 0);
+}
+```
+
 
 #### Compiling without `mulle-objc-runtime.h`
 
