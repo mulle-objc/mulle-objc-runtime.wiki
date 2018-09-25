@@ -55,7 +55,7 @@ struct mulle_clang_objccompilerinfo
   unsigned int   runtime_version;
 } __mulle_objc_objccompilerinfo =
 {
-  12, // load version must match!
+  13, // load version must match!
       // check with: mulle-clang --version
   0   // 0 to not emit __load_mulle_objc 
       // otherwise provide the current runtime version
@@ -69,6 +69,47 @@ To emit this function you **must** specify the current runtime version, you will
 You will have to compile with `-O0` as the optimized functions are inlining and therefore absent from any optimized compilation.
 
 
+
+## Working JIT example source code
+
+```
+static const struct mulle_clang_objccompilerinfo
+{
+  unsigned int   load_version;
+  unsigned int   runtime_version;
+} __mulle_objc_objccompilerinfo =
+{
+  13, // load version must match!
+      // check with: mulle-clang --version
+  ((0 << 20) | (14 << 8) | 0) // 0 to not emit __load_mulle_objc 
+      // otherwise provide the current runtime version
+      // as: ((0 << 20) | (13 << 8) | 1) for 0.13.1
+};
+
+extern int  printf( const char *, ...);
+
+@interface Foo 
+@end
+
+@implementation Foo
+
++ (void) print  
+{
+   printf( "VfL Bochum 1848\n");
+}
+@end
+
+
+// this function is optional for demo purposes
+// it is not required to add the classes to the
+// runtime 
+
+int   main( void)
+{
+   [Foo print];
+   return( 1848);
+}
+```
 
 
 
