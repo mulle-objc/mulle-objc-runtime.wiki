@@ -66,6 +66,10 @@ struct mulle_clang_objccompilerinfo
 This will not work with a regular JIT though, since the required `__load_mulle_objc` function is not emitted.
 To emit this function you **must** specify the current runtime version, you will be linkining against.
 
+You will have to compile with `-O0` as the optimized functions are inlining and therefore absent from any optimized compilation.
+
+
+
 
 
  
