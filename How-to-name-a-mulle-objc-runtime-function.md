@@ -9,9 +9,7 @@ The C function name should
 
 The general form is:
 
-<blockquote>
 #### `<prefix>_<subject>_<verb>_<object>_<modifiers>`
-</blockquote>
 
 ### Prefix
 
