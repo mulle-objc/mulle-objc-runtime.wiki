@@ -26,7 +26,7 @@ Static functions may omit the vendor namespacing scope. Especially if the chance
 
 ### Library 
 
-The library or package the function belongs to. Must not contain undescores. Since "objc-runtime" is even too long for me, it's been shortened to a "package" name objc. A package is a collection of libraries, such as mulle-objc or MulleFoundation.
+The library or package the function belongs to. Must not contain undescores. Since "objc-runtime" is even too long for me, it's been shortened to a "package" name objc. A package is a collection of libraries, such as mulle-objc or MulleFoundation. Statoc function may omit this also.
 
 ### Subject
 
