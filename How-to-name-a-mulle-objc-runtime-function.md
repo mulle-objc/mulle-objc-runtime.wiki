@@ -71,9 +71,10 @@ order.
 A negative modifier should be `no<modifier>` an exclusive modifier should be `<only>modifier`
  
 Modifier         | Description
-––––––––--–---–––|-------------------------
+––––––––--–---–––|-----------------------------------------
 `nofail`         | The function will always return a valid value, otherwise an exception will be raised.
-`nocache`        |  The function does not touch the cache
+`nocache`        | The function does not touch the cache
 `onlycache`      | The cache is exlusively used
 `nocacheupdate`  | The cache will not be updated
 `noforward`      | The forward method will be ignored / not checked
+
