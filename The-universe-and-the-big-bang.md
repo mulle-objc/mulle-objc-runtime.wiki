@@ -15,7 +15,9 @@ Number | Argument | Description
 
 `_mulle_objc_universe_bang` makes sure that there aren't competing threads trying to start the universe at the same time then it calls `bang`. But lets assume that `bang` is NULL, then the standard universe setup routine `_mulle_objc_universe_defaultbang` will be called. This in turn will call `__mulle_objc_universe_setup`.
 
-If you provide a custom "bang" routine, than that routine should call `__mulle_objc_universe_setup` also some point.
+If you provide a custom "bang" routine, than that routine should call `__mulle_objc_universe_setup` also, preferably ahead of your customization.
+
+`__mulle_objc_universe_setup` doesn't do all that much. It installs the bare minimum print-and-abort handlers into the exception vector table. It initializes various lookup tables. And it reads the environment variables to possibly set various debug flags.
 
 Generally for a simple Foundation you will probably want to setup the following things:
 
