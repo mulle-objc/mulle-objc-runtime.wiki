@@ -31,6 +31,7 @@ Implicit Subject | Description
 -----------------|---------------
 `thread`         | Function operates on a thread variable
 `global`         | Function operates on a global variable
+<omitted>        | Function operates on the universe
 
 #### Verb
 
