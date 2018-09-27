@@ -16,7 +16,7 @@ The general form is:
 Prefix         | Description
 ---------------|-----------------------------------------------
 &nbsp;         | [no prefix] A (usually global) function that must check its parameters and must not crash if any parameters are NULL
-`_`              A (usually global) function that MUST NOT check its parameters
+`_`            | A (usually global) function that MUST NOT check its parameters
 `__`           | A function, that is an implementation detail but need not be static
 
 ### Vendor
