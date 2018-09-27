@@ -38,9 +38,10 @@ Implicit Subject | Description
 -----------------|---------------
 `thread`         | Function operates on a thread variable
 `global`         | Function operates on a global variable
+`environment`    | Function operates on the environment
 &nbsp;           | No subject indicates that the function operates on the currently applicable universe
 
-### Verb
+### Verb (+ technical modifiers)
 
 The verb is a concatenation of technical modifiers with the actual verb without underscores.
 
@@ -71,7 +72,7 @@ static inline int  _mulle_objc_bar_inlineget_x( struct _bar *bar)
 > the technical modififier on get. Finally 'x' is returned so that is the object.
 
 
-### Modifiers
+### Semantic modifiers
 
 Variations of the same functions exist. Also it is convenient to expose any nonstandard error handling in name not just in type. Therefore the functionname maybe adorned with a number of modifiers. The modifier should not contain an underscore. Modifiers are concatenated with underscore. The concatentaion should be in ASCII sort
 order. 
