@@ -46,8 +46,9 @@ The verb is a concatenation of technical modifiers with the actual verb without 
 
 Modifiers       | Description
 ----------------|---------------
-`inline`        | Inline function
+`inline`        | Inline function, used when neccesarry to distinguish from a non-inline function of otherwiese the same name
 `partialinline` | Used when its neccessary to distinguish from another inline function
+`atomic`        | Atomic function, if there is noatomic function available
 
 The verb list is taken from [mulle-container](https://github.com/mulle-c/mulle-container/blob/release/dox/VERBS.md)
 
