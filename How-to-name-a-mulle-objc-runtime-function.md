@@ -15,7 +15,7 @@ The general form is
 
 Prefix         | Description
 ---------------|-----------------------------------------------
-`mulle_objc`   | A (usually global) function that must not check its parameters and must not crash if any parameters are NULL
+`mulle_objc`   | A (usually global) function that must check its parameters and must not crash if any parameters are NULL
 `_mulle_objc`  | A (usually global) function that must NOT check its parameters
 `__mulle_objc` | A private function, that is an implementation detail
 
