@@ -11,7 +11,7 @@ The general form is
 
 <prefix>_<subject>_<verb>_<object>_<modifiers>
 
-#### Prefix
+### Prefix
 
 Prefix         | Description
 ---------------|-----------------------------------------------
@@ -33,7 +33,7 @@ Implicit Subject | Description
 `global`         | Function operates on a global variable
 &nbsp;           | No subject indicates that the function operates on the currently applicable universe
 
-#### Verb
+### Verb
 
 The verb is a concatenation of technical modifiers with the actual verb without underscores.
 
@@ -45,7 +45,7 @@ Modifiers       | Description
 The verb list is taken from [mulle-container](https://github.com/mulle-c/mulle-container/blob/release/dox/VERBS.md)
 
 
-#### Object
+### Object
 
 An object is typically a property of the object, lets say a variable of the structure.
 So an inline function that only does `return( bar->x)` would  be written as
@@ -63,7 +63,7 @@ static inline int  _mulle_objc_bar_inlineget_x( struct _bar *bar)
 > the technical modififier on get. Finally 'x' is returned so that is the object.
 
 
-#### Modifiers
+### Modifiers
 
 Variations of the same functions exist. Also it is convenient to expose any nonstandard error handling in name not just in type. Therefore the functionname maybe adorned with a number of modifiers. The modifier should not contain an underscore. Modifiers are concatenated with underscore. The concatentaion should be in ASCII sort
 order. 
