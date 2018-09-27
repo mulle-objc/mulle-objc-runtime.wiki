@@ -7,9 +7,11 @@ The C function name should
 * should be uniform in structure
 * ideally it should be simple to compose a function name, without having to think too much about it (i.e. algorithmically)
 
-The general form is
+The general form is:
 
-<prefix>_<subject>_<verb>_<object>_<modifiers>
+<blockquote>
+#### `<prefix>_<subject>_<verb>_<object>_<modifiers>`
+</blockquote>
 
 ### Prefix
 
@@ -19,7 +21,7 @@ Prefix         | Description
 `_mulle_objc`  | A (usually global) function that MUST NOT check its parameters
 `__mulle_objc` | A private function, that is an implementation detail
 
-Static functions may omit the "mulle_objc" namespacing scope, if the chances are slim, that it will ever be lifted to global scope.
+Static functions may omit the `mulle_objc` namespacing scope, if the chances are slim, that it will ever be lifted to global scope.
 
 ### Subject
 
@@ -68,12 +70,12 @@ static inline int  _mulle_objc_bar_inlineget_x( struct _bar *bar)
 Variations of the same functions exist. Also it is convenient to expose any nonstandard error handling in name not just in type. Therefore the functionname maybe adorned with a number of modifiers. The modifier should not contain an underscore. Modifiers are concatenated with underscore. The concatentaion should be in ASCII sort
 order. 
 
-A negative modifier should be "no<modifier>" an exclusive modifier should be "<only>modifier"
+A negative modifier should be `no<modifier>` an exclusive modifier should be `<only>modifier`
  
-Modifier       | Description
-–––––––––---–––|-------------------------
-nofail         | The function will always return a valid value, otherwise an exception will be raised.
-nocache        |  The function does not touch the cache
-onlycache      | The cache is exlusively used
-nocacheupdate  | The cache will not be updated
-noforward      | The forward method will be ignored / not checked
+Modifier         | Description
+––––––––--–---–––|-------------------------
+`nofail`         | The function will always return a valid value, otherwise an exception will be raised.
+`nocache`        |  The function does not touch the cache
+`onlycache`      | The cache is exlusively used
+`nocacheupdate`  | The cache will not be updated
+`noforward`      | The forward method will be ignored / not checked
