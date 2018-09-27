@@ -9,7 +9,7 @@ The C function name should
 
 The general form is:
 
-#### `<prefix><vendor>_<librar>_<subject>_<verb>_<object>_<modifiers>`
+#### `<prefix><vendor>_<library>_<subject>_<verb>_<object>_<modifiers>`
 
 ### Prefix
 
