@@ -26,7 +26,7 @@ Static functions may omit the vendor namespacing scope. Especially if the chance
 
 ### Library 
 
-The library or package the function belongs to. Must not contain undescores. Since "objc-runtime" is even too long for me, it's been shortened to a "package" name objc. A package is a collection of libraries, such as mulle-objc or MulleFoundation. Statoc function may omit this also.
+The library or package the function belongs to. Must not contain underscores. Since "objc-runtime" is even too long for me, it's been shortened to a "package" name objc. A package is a collection of libraries, such as mulle-objc or MulleFoundation. Statoc function may omit this also.
 
 ### Subject
 
@@ -43,7 +43,7 @@ Implicit Subject | Description
 
 ### Verb (+ technical modifiers)
 
-The verb is a concatenation of technical modifiers with the actual verb without underscores.
+The verb is a concatenation of technical modifiers with the actual verb without underscores. The verb itself preferably has no underscores.
 
 Modifiers       | Description
 ----------------|---------------
