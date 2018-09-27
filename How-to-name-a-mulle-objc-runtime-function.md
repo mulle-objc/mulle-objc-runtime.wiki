@@ -9,17 +9,24 @@ The C function name should
 
 The general form is:
 
-#### `<prefix>_<subject>_<verb>_<object>_<modifiers>`
+#### `<prefix><vendor>_<librar>_<subject>_<verb>_<object>_<modifiers>`
 
 ### Prefix
 
 Prefix         | Description
 ---------------|-----------------------------------------------
-`mulle_objc`   | A (usually global) function that must check its parameters and must not crash if any parameters are NULL
-`_mulle_objc`  | A (usually global) function that MUST NOT check its parameters
-`__mulle_objc` | A private function, that is an implementation detail
+&nbsp;         | [no prefix] A (usually global) function that must check its parameters and must not crash if any parameters are NULL
+`_`              A (usually global) function that MUST NOT check its parameters
+`__`           | A function, that is an implementation detail but need not be static
 
-Static functions may omit the `mulle_objc` namespacing scope, if the chances are slim, that it will ever be lifted to global scope.
+### Vendor
+
+It's "mulle". Must not contain undescores.
+Static functions may omit the vendor namespacing scope. Especially if the chances are slim, that the function will ever be lifted to global scope.
+
+### Library 
+
+The library or package the function belongs to. Must not contain undescores. Since "objc-runtime" is even too long for me, it's been shortened to a "package" name objc. A package is a collection of libraries, such as mulle-objc or MulleFoundation.
 
 ### Subject
 
