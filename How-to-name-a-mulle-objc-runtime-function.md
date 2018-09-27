@@ -71,10 +71,11 @@ static inline int  _mulle_objc_bar_inlineget_x( struct _bar *bar)
 > being operated upon (put this always as the first parameter). The function is **inline** so we need
 > the technical modififier on get. Finally 'x' is returned so that is the object.
 
+The object preferably has no underscores.
 
 ### Semantic modifiers
 
-Variations of the same functions exist. Also it is convenient to expose any nonstandard error handling in name not just in type. Therefore the functionname maybe adorned with a number of modifiers. The modifier should not contain an underscore. Modifiers are concatenated with underscore. The concatentaion should be in ASCII sort
+Variations of the same functions exist. Also it is convenient to expose any nonstandard error handling in name not just in type. Therefore the functionname maybe adorned with a number of modifiers. The modifier must not contain an underscore. Modifiers are concatenated with underscore. The concatentaion should be in ASCII sort
 order. 
 
 A negative modifier should be `no<modifier>` an exclusive modifier should be `<only>modifier`
