@@ -21,6 +21,7 @@
 * [JIT with mulle-clang](JIT-with-mulle-clang)
 * [mulle objc runtime functions and their Apple runtime counterparts](mulle-objc-runtime-functions-and-their-Apple-runtime-counterparts)
 * [How to make an optimizable static library](//github.com/mulle-objc/mulle-objc-list/blob/release/dox/OPTIMIZABLE.md)
+* [How to name a mulle-objc-runtime function](How-to-name-a-mulle-objc-runtime-function)
 * [How the optimizer works](//github.com/mulle-objc/mulle-objc-list/blob/release/dox/OPTIMIZER_HOW.md)
 * [Properties and their instance variables](Properties-and-their-instance-variables)
 * [Understanding +load order of classes and categories](Understanding---load-order-of-classes-and-categories)
