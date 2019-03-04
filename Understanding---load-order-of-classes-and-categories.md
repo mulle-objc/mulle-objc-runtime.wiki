@@ -1,7 +1,9 @@
 The runtime loads classes, strings and categories. 
-The addition of a class or category is delayed until all requirements have been met. A category or class may be delayed indefinetely. Strings are added immediately, but they remain unusable until the static string classes (usually `NSConstantString` and tagged pointer string classes) get loaded.
+The addition of a *class* or *category* is delayed until all requirements have been met. A *category* or *class* may be delayed indefinetely. Strings are added immediately, but they remain unusable until the static string classes (usually `NSConstantString` and tagged pointer string classes) get loaded.
 
 ## Class requirements
+
+A *class* can be added to the runtime only, if the following conditions are met:
 
 1. Its superclass must be present
 2. The classes and categories enumerated by `+dependencies` must be present
@@ -27,6 +29,8 @@ The addition of a class or category is delayed until all requirements have been 
 > ```
 
 ## Category requirements
+
+A *category* can be added to the runtime only, if the following conditions are met:
 
 1. Its class must be present
 2. The classes and categories enumerated by `+dependencies` must be present
