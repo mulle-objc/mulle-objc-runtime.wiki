@@ -1,5 +1,5 @@
 >  For more high-level topics, check [MulleObjC WIKI](/mulle-objc/MulleObjC/wiki/Home)
->  See [DeRe Atari](//mulle-objc.github.io/De-Re-MulleObjC/) for possibly easier to read and more up-to-date information
+>  See [DeRe MulleObjC](//mulle-objc.github.io/De-Re-MulleObjC/) for possibly easier to read and more up-to-date information
 * [Common warnings and errors and their solutions](//github.com/mulle-objc/mulle-objc-runtime/wiki/Common-warnings-and-errors--and-their-solutions)
 
 ---
